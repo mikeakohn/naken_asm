@@ -5,7 +5,7 @@
  *     Web: https://www.mikekohn.net/
  * License: GPLv3
  *
- * Copyright 2010-2023 by Michael Kohn, Joe Davisson
+ * Copyright 2010-2026 by Michael Kohn, Joe Davisson
  *
  * 65816 by Joe Davisson
  *
@@ -155,7 +155,7 @@ int disasm_65816(
         snprintf(temp, sizeof(temp), " [%s],y", num);
         break;
       case OP_BLOCK_MOVE:
-        snprintf(temp, sizeof(temp), " %0x02x,%0x02x", lo, hi);
+        snprintf(temp, sizeof(temp), " 0x%02x,0x%02x", hi, lo);
         break;
       case OP_RELATIVE:
       case OP_RELATIVE_LONG:

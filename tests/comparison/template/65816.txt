@@ -142,8 +142,8 @@ lsr
 lsr $4444
 lsr $44,x
 lsr $4444,x
-mvp $44,$44
-mvn $44,$44
+mvp $47,$44
+mvn $44,$46
 nop
 ora ($44,x)
 ora $44,s

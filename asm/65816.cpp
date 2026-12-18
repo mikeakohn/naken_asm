@@ -265,7 +265,7 @@ int parse_instruction_65816(AsmContext *asm_context, char *instr)
   }
 
   // parse
-  while (1)
+  while (true)
   {
     GET_TOKEN();
     if (token_type == TOKEN_EOL || token_type == TOKEN_EOF) { break; }
@@ -427,7 +427,7 @@ int parse_instruction_65816(AsmContext *asm_context, char *instr)
       if (src < 0 || src > 0xff)
       {
         print_error_range(asm_context,
-                          "Block move source address out of range.", 0, 0xff);
+          "Block move source address out of range.", 0, 0xff);
         return -1;
       }
 
@@ -458,12 +458,11 @@ int parse_instruction_65816(AsmContext *asm_context, char *instr)
       if (dst < 0 || dst > 0xff)
       {
         print_error_range(asm_context,
-                          "Block move destination address out of range.",
-                          0, 0xff);
+          "Block move destination address out of range.", 0, 0xff);
         return -1;
       }
 
-      num = src + (dst << 8);
+      num = dst | (src << 8);
     }
       else
     {
